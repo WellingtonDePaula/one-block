@@ -123,6 +123,7 @@ namespace OneBlock.Features.Resources {
 
             Destroy(gameObject);
             inventory.AddItem(_resource, 1);
+
         }
 
         public void OnPointerDown(PointerEventData eventData) {
