@@ -7,3 +7,9 @@
 # NÃO narre ou liste os arquivos modificados.
 
 # Rodapé (Opcional): Referência a issues (ex: #123) ou BREAKING CHANGE: descrição.
+
+# feat(trabalho): Criar componente de card usando React hooks
+# feat(exercicio): Implementar rota dinâmica para detalhes do produto no Next.js
+# fix(trabalho): Corrigir loop infinito no hook useEffect
+# style(exercicio): Adicionar responsividade na barra de navegação
+# refactor(trabalho): Converter componente para Next.js Server Component

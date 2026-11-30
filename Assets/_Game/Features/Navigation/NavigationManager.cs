@@ -4,48 +4,48 @@ using UnityEngine.InputSystem;
 
 namespace OneBlock.Features.Navigation {
     public class NavigationManager : MonoBehaviour {
-        // Campos estáticos e constantes
-
-        // Campos expostos no Inspector
         [SerializeField] private CursorLocker cursorLocker;
+        [SerializeField] private Camera worldCamera;
+        [SerializeField] private float limit = 10f;
+        [SerializeField] private float sensitivity = 1f;
 
-        // Propriedades para acesso controlado externo
         public PlayerControls inputActions => InputManager.Instance.InputActions;
 
-        // Campos privados para o estado interno da classe
         private bool _navigating = false;
-        private Vector2 _lockPosition;
 
-        #region Métodos do ciclo de vida da Unity (Awake, OnEnable, Start, OnDisable)
         private void OnEnable() {
             inputActions.Gameplay.Navigate.performed += HandleOnGameplayNavigatePerformed;
             inputActions.Gameplay.Navigate.canceled += HandleOnGameplayNavigateCanceled;
-
         }
+
         private void OnDisable() {
             inputActions.Gameplay.Navigate.performed -= HandleOnGameplayNavigatePerformed;
             inputActions.Gameplay.Navigate.canceled -= HandleOnGameplayNavigateCanceled;
-
         }
-        private void FixedUpdate() {
-            if(_navigating && !_lockPosition.Equals(null)) {
 
-            }
+        private void Update() {
+            if (!_navigating) { return; }
+
+            Vector2 delta = Mouse.current.delta.ReadValue();
+            if (delta == Vector2.zero) { return; }
+
+            float unitsPerPixel = worldCamera.orthographicSize * 2f / Screen.height;
+
+            Vector3 pos = worldCamera.transform.position - (Vector3)(delta * unitsPerPixel * sensitivity);
+            pos.x = Mathf.Clamp(pos.x, -limit, limit);
+            pos.y = Mathf.Clamp(pos.y, -limit, limit);
+
+            worldCamera.transform.position = pos;
         }
-        #endregion
 
-        #region Métodos públicos e privados da lógica da classe
-        private void HandleOnGameplayNavigatePerformed(UnityEngine.InputSystem.InputAction.CallbackContext callbackContext) {
+        private void HandleOnGameplayNavigatePerformed(InputAction.CallbackContext ctx) {
             _navigating = true;
-            _lockPosition = Mouse.current.position.ReadValue();
-
-            cursorLocker.LockCursor(_lockPosition);
+            cursorLocker.LockCursor(Mouse.current.position.ReadValue());
         }
-        private void HandleOnGameplayNavigateCanceled(UnityEngine.InputSystem.InputAction.CallbackContext callbackContext) {
-            _navigating = false;
 
+        private void HandleOnGameplayNavigateCanceled(InputAction.CallbackContext ctx) {
+            _navigating = false;
             cursorLocker.UnlockCursor();
         }
-        #endregion
     }
 }
