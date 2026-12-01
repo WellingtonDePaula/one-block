@@ -14,6 +14,8 @@ namespace OneBlock.Features.Navigation {
         [Header("Zoom")]
         [SerializeField] private float zoomDuration = 0.5f;
         [SerializeField] private float zoomStep = 0.6f;
+        [SerializeField] private float minZoom = 1f;
+        [SerializeField] private float maxZoom = 15f;
 
         public PlayerControls inputActions => InputManager.Instance.InputActions;
 
@@ -68,6 +70,7 @@ namespace OneBlock.Features.Navigation {
             float direction = ctx.ReadValue<float>();
 
             float endZoom = worldCamera.orthographicSize - direction * zoomStep * worldCamera.orthographicSize;
+            endZoom = Mathf.Clamp(endZoom, minZoom, maxZoom);
             worldCamera.DOOrthoSize(endZoom, zoomDuration);
         }
     }
