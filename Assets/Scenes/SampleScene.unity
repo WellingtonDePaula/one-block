@@ -553,8 +553,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OneBlock.Features.Navigation.NavigationManager
   cursorLocker: {fileID: 982206628}
   worldCamera: {fileID: 519420031}
-  limit: 10
-  sensitivity: 1
+  limit: 0
+  sensitivity: 4
+  navigationDuration: 0.2
   zoomDuration: 0.25
   zoomStep: 0.5
 --- !u!1 &984249935

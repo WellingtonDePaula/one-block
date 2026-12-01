@@ -10,6 +10,7 @@ namespace OneBlock.Features.Navigation {
         [Header("Navigation")]
         [SerializeField, Tooltip("Caso 0, limite indefinido")] private float limit = 10f;
         [SerializeField] private float sensitivity = 1f;
+        [SerializeField] private float navigationDuration = 0.2f;
         [Header("Zoom")]
         [SerializeField] private float zoomDuration = 0.5f;
         [SerializeField] private float zoomStep = 0.6f;
@@ -41,15 +42,16 @@ namespace OneBlock.Features.Navigation {
             float unitsPerPixel = worldCamera.orthographicSize * 2f / Screen.height;
 
             Vector3 pos = worldCamera.transform.position - (Vector3)(delta * unitsPerPixel * sensitivity);
+
             if(limit == 0) {
-                worldCamera.transform.position = pos;
+                worldCamera.transform.DOMove(pos, navigationDuration);
                 return;
             }
 
             pos.x = Mathf.Clamp(pos.x, -limit, limit);
             pos.y = Mathf.Clamp(pos.y, -limit, limit);
 
-            worldCamera.transform.position = pos;
+            worldCamera.transform.DOMove(pos, navigationDuration);
         }
 
         private void HandleOnGameplayNavigatePerformed(InputAction.CallbackContext ctx) {
