@@ -33,6 +33,16 @@ namespace OneBlock.Core.Game {
             return default(T);
         }
 
+        public bool TryAddCell(Vector2Int position, T value) {
+            if(Equals(GetGridValue(position), default(T))) {
+                _grid.Add(position, value);
+                Debug.Log("Célula não ocupada: " + value.ToString());
+                return true;
+            }
+            Debug.Log("Célula ocupada: " + value.ToString());
+            return false;
+        }
+
         #endregion
     }
 }
