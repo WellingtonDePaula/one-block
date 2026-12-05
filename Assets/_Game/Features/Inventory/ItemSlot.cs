@@ -1,5 +1,6 @@
 using OneBlock.Features.Resources;
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace OneBlock.Features.Inventory {
@@ -11,6 +12,7 @@ namespace OneBlock.Features.Inventory {
         private int _amount;
 
         // Propriedades para acesso controlado externo
+        public int Amount => _amount;
 
         // Construtores
         public ItemSlot(ResourceData resourceData, int amount) {
@@ -22,10 +24,7 @@ namespace OneBlock.Features.Inventory {
         public bool CheckData(ResourceData resourceData) {
             return _resourceData == resourceData;
         }
-        public void AddAmount(ResourceData data, int amount) {
-            if (_resourceData != data) {
-                throw new ArgumentException("Resource data does not match the slot's resource data.");
-            }
+        public void AddAmount(int amount) {
             _amount += amount;
         }
         #endregion

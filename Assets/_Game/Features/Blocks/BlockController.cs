@@ -1,3 +1,4 @@
+using OneBlock.Features.Inventory;
 using OneBlock.Features.Resources;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -10,6 +11,7 @@ namespace OneBlock.Features.Blocks {
         [SerializeField] private Rigidbody2D resourcePrefab;
         [SerializeField] private float force;
         [SerializeField] private ResourceDatabase resources;
+        [SerializeField] private InventoryController inventory;
 
         // Propriedades para acesso controlado externo
 
@@ -40,7 +42,7 @@ namespace OneBlock.Features.Blocks {
             var resource = resources.GetRandom();
 
             resourceBody.GetComponent<ResourcePickup>().SetGround(true);
-            resourceBody.GetComponent<ResourcePickup>().Setup(direction, resource);
+            resourceBody.GetComponent<ResourcePickup>().Setup(direction, resource, inventory);
         }
         #endregion
     }

@@ -4,8 +4,6 @@ using UnityEngine.EventSystems;
 
 namespace OneBlock.Features.Resources {
     public class ResourcePickup : MonoBehaviour, IPointerDownHandler {
-        [Header("Controladores")]
-        [SerializeField] private InventoryController inventory;
         private enum Phase { Waiting, Rising, Falling, Landing, Limbo }
 
         [Header("Aterrissagem")]
@@ -27,6 +25,7 @@ namespace OneBlock.Features.Resources {
         private Rigidbody2D _body;
         private ResourceData _resource;
         private SpriteRenderer _renderer;
+        private InventoryController _inventory;
 
         private void Awake() {
             _body = GetComponent<Rigidbody2D>();
@@ -88,7 +87,7 @@ namespace OneBlock.Features.Resources {
             }
         }
 
-        public void Setup(Vector2 originalDirection, ResourceData resource) {
+        public void Setup(Vector2 originalDirection, ResourceData resource, InventoryController inventory) {
             _resource = resource;
             _originalDirection = originalDirection;
             _riseTime = 0f;
@@ -96,6 +95,7 @@ namespace OneBlock.Features.Resources {
             _phase = Phase.Waiting;
             _active = true;
             _renderer.sprite = _resource.Icon;
+            _inventory = inventory;
         }
 
         public void SetGround(bool isGround) {
@@ -122,7 +122,7 @@ namespace OneBlock.Features.Resources {
             if(_phase == Phase.Limbo || _phase == Phase.Waiting) { return; }
 
             Destroy(gameObject);
-            inventory.AddItem(_resource, 1);
+            _inventory.AddItem(_resource, 1);
         }
 
         public void OnPointerDown(PointerEventData eventData) {

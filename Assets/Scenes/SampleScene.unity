@@ -492,6 +492,50 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &817223967
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 817223969}
+  - component: {fileID: 817223968}
+  m_Layer: 0
+  m_Name: InventoryController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &817223968
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 817223967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6b3290a12944064a83fe304bf64349f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OneBlock.Features.Inventory.InventoryController
+--- !u!4 &817223969
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 817223967}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.57504, y: 1.99414, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &982206626
 GameObject:
   m_ObjectHideFlags: 0
@@ -558,6 +602,8 @@ MonoBehaviour:
   navigationDuration: 0.2
   zoomDuration: 0.25
   zoomStep: 0.5
+  minZoom: 1
+  maxZoom: 15
 --- !u!1 &984249935
 GameObject:
   m_ObjectHideFlags: 0
@@ -864,6 +910,7 @@ MonoBehaviour:
   resourcePrefab: {fileID: 1417870483606000150, guid: 35b4c4971330b374da85517e43d41839, type: 3}
   force: 3
   resources: {fileID: 11400000, guid: 7d60a6e238e154a448c94b7e73e94cc5, type: 2}
+  inventory: {fileID: 817223968}
 --- !u!212 &1987185597
 SpriteRenderer:
   serializedVersion: 2
@@ -986,6 +1033,7 @@ SceneRoots:
   - {fileID: 241128125}
   - {fileID: 1086015438}
   - {fileID: 982206627}
+  - {fileID: 817223969}
   - {fileID: 519420032}
   - {fileID: 619394802}
   - {fileID: 984249939}
