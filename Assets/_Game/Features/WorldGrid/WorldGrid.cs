@@ -13,6 +13,7 @@ namespace OneBlock.Features.WorldGrid {
 
         // Campos expostos no Inspector
         [SerializeField] private Camera mainCamera;
+        [SerializeField] private Transform highlightTransform;
 
         // Propriedades para acesso controlado externo
 
@@ -33,6 +34,16 @@ namespace OneBlock.Features.WorldGrid {
         }
         private void OnDisable() {
             _inputActions.Gameplay.Interact.performed -= HandleOnGameplayInteractPerformed;
+        }
+
+        private void Update() {
+            Vector2 screenPosition = _inputActions.Gameplay.Position.ReadValue<Vector2>();
+
+            Vector2 worldPosition = mainCamera.ScreenToWorldPoint(screenPosition);
+
+            Vector2Int gridPosition = _world.GetGridPosition(worldPosition);
+
+            highlightTransform.position = new Vector2(gridPosition.x + 0.5f, gridPosition.y + 0.5f);
         }
 
         #endregion

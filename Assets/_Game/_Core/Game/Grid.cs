@@ -8,12 +8,13 @@ namespace OneBlock.Core.Game {
 
         // Campos privados para o estado interno da classe
         private Dictionary<Vector2Int, T> _grid;
-        private int _size;
+        private float _size;
 
         // Propriedades para acesso controlado externo
+        public float Size => _size;
 
         // Construtores
-        public Grid(int size) {
+        public Grid(float size) {
             _grid = new Dictionary<Vector2Int, T>();
             _size = size;
         }
@@ -21,8 +22,8 @@ namespace OneBlock.Core.Game {
         #region Métodos públicos e privados da lógica da classe
 
         public Vector2Int GetGridPosition(Vector2 worldPosition) {
-            int x = (int) worldPosition.x / _size;
-            int y = (int) worldPosition.y / _size;
+            int x = Mathf.FloorToInt(worldPosition.x / _size);
+            int y = Mathf.FloorToInt(worldPosition.y / _size);
             return new Vector2Int(x, y);
         }
 
