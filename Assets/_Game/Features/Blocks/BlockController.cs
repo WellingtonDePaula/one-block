@@ -1,5 +1,6 @@
 using OneBlock.Features.Inventory;
 using OneBlock.Features.Resources;
+using OneBlock.Features.Resources.Data;
 using OneBlock.Features.World;
 using UnityEngine;
 

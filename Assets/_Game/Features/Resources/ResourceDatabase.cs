@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace OneBlock.Features.Resources {
+namespace OneBlock.Features.Resources.Data {
     [CreateAssetMenu(fileName = "ResourceDatabase", menuName = "OneBlock/ResourceDatabase")]
     public class ResourceDatabase : ScriptableObject {
         // Campos estáticos e constantes

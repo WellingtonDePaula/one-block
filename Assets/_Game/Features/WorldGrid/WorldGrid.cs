@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using OneBlock.Core.Game;
 using OneBlock.Core.Input;
 using OneBlock.Features.Blocks;
+using OneBlock.Features.Blocks.Data;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -13,7 +14,7 @@ namespace OneBlock.Features.World {
 		[SerializeField] private Camera mainCamera;
 		[SerializeField] private Transform highlightTransform;
 		[SerializeField] private Transform enviromentTransform;
-		[SerializeField] private GameObject resourceBlockPrefab;
+		[SerializeField] private BlockDatabase blockDatabase;
 
 		// Propriedades para acesso controlado externo
 
@@ -60,19 +61,16 @@ namespace OneBlock.Features.World {
 		#region Métodos públicos e privados da lógica da classe
 
 		private void HandleOnGameplayInteractPerformed(InputAction.CallbackContext context) {
-			if (_hoverCell is null) {
-				return;
-			}
-
-			_hoverCell.InteractCell();
+			_hoverCell?.InteractCell();
 		}
 
 		private void InitializeWorld() {
 			Dictionary<Vector2Int, GridCell> grid = new();
 
+			
 			// Instancia o bloco de recursos
 			BlockController resourceBlockController =
-				Instantiate(resourceBlockPrefab, enviromentTransform).GetComponent<BlockController>();
+				Instantiate(blockDatabase.GetBlock(0), enviromentTransform).GetComponent<BlockController>();
 			GridCell resourceCell = new GridCell(resourceBlockController);
 
 			// Adiciona o resource block no world
