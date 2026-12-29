@@ -1,5 +1,4 @@
-﻿using System;
-using OneBlock.Features.Inventory;
+﻿using OneBlock.Features.Inventory;
 using OneBlock.Features.Resources;
 using OneBlock.Features.Resources.Data;
 using UnityEngine;
