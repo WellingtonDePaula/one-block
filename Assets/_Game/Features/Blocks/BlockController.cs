@@ -18,21 +18,35 @@ namespace OneBlock.Features.Blocks {
         // Propriedades para acesso controlado externo
 
         // Campos privados para o estado interno da classe
+        private BlockModel _model;
         private BlockView _view;
 
         #region Métodos do ciclo de vida da Unity
         private void Awake() {
+            _model = new BlockModel();
             _view = GetComponent<BlockView>();
         }
         private void OnEnable() {
-            _view.OnClick += SpawnResource;
+            _model.OnInteract += SpawnResource;
+            // _view.OnClick += SpawnResource;
+            
+            // View
+            _model.OnInteract += _view.PlayInteractAnimation;
         }
         private void OnDisable() {
-            _view.OnClick -= SpawnResource;
+            _model.OnInteract -= SpawnResource;
+            // _view.OnClick -= SpawnResource;
+            
+            // View
+            _model.OnInteract -= _view.PlayInteractAnimation;
         }
         #endregion
 
         #region Métodos públicos e privados da lógica da classe
+
+        public void InteractBlock() {
+            _model.Interact();
+        }
         private void SpawnResource() {
             Rigidbody2D resourceBody = Instantiate(resourcePrefab, transform.position, transform.rotation);
 

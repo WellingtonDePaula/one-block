@@ -23,12 +23,12 @@ namespace OneBlock.Features.Blocks {
         [SerializeField] private Vector3 squashAmount = new Vector3(-0.1f, -0.1f, 0f);
 
         // Propriedades para acesso controlado externo
-        public event Action<bool> OnHoverChanged;
-        public event Action OnClick;
+        // public event Action<bool> OnHoverChanged;
+        // public event Action OnClick;
 
         // Campos privados para o estado interno da classe
-        private Camera _mainCamera;
-        private bool _isHovered;
+        // private Camera _mainCamera;
+        // private bool _isHovered;
 
         private Color _originalColor;
         private Vector3 _originalPosition;
@@ -37,7 +37,6 @@ namespace OneBlock.Features.Blocks {
 
         private Sequence _hitSequence;
 
-
         #region Métodos do ciclo de vida da Unity (Awake, OnEnable, Start, OnDisable)
         private void Awake() {
             _originalColor = spriteRenderer.color;
@@ -45,36 +44,32 @@ namespace OneBlock.Features.Blocks {
             _originalScale = transform.localScale;
             _originalRotation = transform.rotation;
 
-            _mainCamera = Camera.main;
+            // _mainCamera = Camera.main;
         }
         private void Update() {
-            Vector2 mousePos = Mouse.current.position.ReadValue();
-
-            Ray ray = _mainCamera.ScreenPointToRay(mousePos);
-            RaycastHit2D hit = Physics2D.GetRayIntersection(ray);
-
-            // Bateu em algo
-            if (hit.collider is not null) {
-                if (hit.collider.gameObject.Equals(this.gameObject) != _isHovered) {
-                    _isHovered = true;
-                    OnHoverChanged?.Invoke(true);
-                }
-            } else if (_isHovered != false) {
-                _isHovered = false;
-                OnHoverChanged?.Invoke(false);
-            }
+            // Vector2 mousePos = Mouse.current.position.ReadValue();
+            //
+            // Ray ray = _mainCamera.ScreenPointToRay(mousePos);
+            // RaycastHit2D hit = Physics2D.GetRayIntersection(ray);
+            //
+            // // Bateu em algo
+            // if (hit.collider is not null) {
+            //     if (hit.collider.gameObject.Equals(this.gameObject) != _isHovered) {
+            //         _isHovered = true;
+            //         OnHoverChanged?.Invoke(true);
+            //     }
+            // } else if (_isHovered != false) {
+            //     _isHovered = false;
+            //     OnHoverChanged?.Invoke(false);
+            // }
         }
         private void OnEnable() {
-            InputManager.Instance.InputActions.Gameplay.Interact.performed += HandleOnGameplayInteractPerformed;
-
-            OnHoverChanged += HandleOnHoverChanged;
-            OnClick += HandleOnClick;
+            // OnHoverChanged += HandleOnHoverChanged;
+            // OnClick += HandleOnClick;
         }
         private void OnDisable() {
-            InputManager.Instance.InputActions.Gameplay.Interact.performed -= HandleOnGameplayInteractPerformed;
-
-            OnHoverChanged -= HandleOnHoverChanged;
-            OnClick -= HandleOnClick;
+            // OnHoverChanged -= HandleOnHoverChanged;
+            // OnClick -= HandleOnClick;
         }
         private void OnDestroy() {
             _hitSequence?.Kill();
@@ -82,9 +77,9 @@ namespace OneBlock.Features.Blocks {
         #endregion
 
         #region Métodos públicos e privados da lógica da classe
-        private void HandleOnHoverChanged(bool hover) {
-        }
-        private void HandleOnClick() {
+        // private void HandleOnHoverChanged(bool hover) {
+        // }
+        public void PlayInteractAnimation() {
             _hitSequence?.Kill();
             ResetTransform();
 
@@ -113,11 +108,6 @@ namespace OneBlock.Features.Blocks {
             transform.localPosition = _originalPosition;
             transform.localScale = _originalScale;
             transform.localRotation = _originalRotation;
-        }
-        private void HandleOnGameplayInteractPerformed(InputAction.CallbackContext context) {
-            if (!_isHovered) { return; }
-
-            OnClick?.Invoke();
         }
         #endregion
     }
