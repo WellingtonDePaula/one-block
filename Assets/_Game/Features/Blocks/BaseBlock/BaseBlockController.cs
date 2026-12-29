@@ -12,6 +12,7 @@ namespace Features.Blocks.BaseBlock {
 		// Campos privados para o estado interno da classe
 
 		#region Métodos do ciclo de vida da Unity (Awake, OnEnable, Start, OnDisable)
+		
 		#endregion
 
 		#region Métodos públicos e privados da lógica da classe

@@ -15,6 +15,8 @@ namespace OneBlock.Features.Blocks {
 		#region Métodos do ciclo de vida da Unity
 
 		protected virtual void Awake() {
+			
+			Model = new BlockModel();
 			View = GetComponent<BlockView>();
 		}
 
