@@ -1,8 +1,7 @@
 using OneBlock.Features.Inventory;
 using OneBlock.Features.Resources;
-using Unity.VisualScripting;
+using OneBlock.Features.World;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace OneBlock.Features.Blocks {
     [RequireComponent(typeof(Collider2D), typeof(BlockView))]
@@ -12,6 +11,7 @@ namespace OneBlock.Features.Blocks {
         [SerializeField] private float force;
         [SerializeField] private ResourceDatabase resources;
         [SerializeField] private InventoryController inventory;
+        [SerializeField] private WorldGrid world;
 
         // Propriedades para acesso controlado externo
 
@@ -21,6 +21,8 @@ namespace OneBlock.Features.Blocks {
         #region Métodos do ciclo de vida da Unity
         private void Awake() {
             _view = GetComponent<BlockView>();
+
+            world.AddExistingBlock(transform.position, this);
         }
         private void OnEnable() {
             _view.OnClick += SpawnResource;
