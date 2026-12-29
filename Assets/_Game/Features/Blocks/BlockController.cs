@@ -1,65 +1,41 @@
-using OneBlock.Features.Inventory;
-using OneBlock.Features.Resources;
-using OneBlock.Features.Resources.Data;
-using OneBlock.Features.World;
 using UnityEngine;
 
 namespace OneBlock.Features.Blocks {
-    [RequireComponent(typeof(Collider2D), typeof(BlockView))]
-    public class BlockController : MonoBehaviour {
-        // Campos expostos no Inspector
-        [SerializeField] private Rigidbody2D resourcePrefab;
-        [SerializeField] private float force;
-        [SerializeField] private ResourceDatabase resources;
-        
-        // Problemas futuros no inventário por campo serialize em relação ao instanciamento via loading inicial do WorldGrid
-        // Bolar outro modo de comunicação dos blocos com os sistemas core do jogo
-        [SerializeField] private InventoryController inventory;
+	[RequireComponent(typeof(Collider2D), typeof(BlockView))]
+	public abstract class BlockController : MonoBehaviour {
+		// Campos expostos no Inspector
 
-        // Propriedades para acesso controlado externo
+		// Propriedades para acesso controlado externo
 
-        // Campos privados para o estado interno da classe
-        private BlockModel _model;
-        private BlockView _view;
 
-        #region Métodos do ciclo de vida da Unity
-        private void Awake() {
-            _model = new BlockModel();
-            _view = GetComponent<BlockView>();
-        }
-        private void OnEnable() {
-            _model.OnInteract += SpawnResource;
-            // _view.OnClick += SpawnResource;
-            
-            // View
-            _model.OnInteract += _view.PlayInteractAnimation;
-        }
-        private void OnDisable() {
-            _model.OnInteract -= SpawnResource;
-            // _view.OnClick -= SpawnResource;
-            
-            // View
-            _model.OnInteract -= _view.PlayInteractAnimation;
-        }
-        #endregion
+		// Campos privados para o estado interno da classe
+		protected BlockModel Model;
+		protected BlockView View;
 
-        #region Métodos públicos e privados da lógica da classe
-        public void InteractBlock() {
-            _model.Interact();
-        }
-        private void SpawnResource() {
-            Rigidbody2D resourceBody = Instantiate(resourcePrefab, transform.position, transform.rotation);
+		#region Métodos do ciclo de vida da Unity
 
-            Vector2 direction = new Vector2(Random.Range(-1f, 1f), Random.Range(0.7f, 1f)).normalized;
-            resourceBody.gravityScale = 1f;
+		protected virtual void Awake() {
+			View = GetComponent<BlockView>();
+		}
 
-            resourceBody.AddForce(direction*force, ForceMode2D.Impulse);
+		protected virtual void OnEnable() {
+			// View
+			Model.OnInteract += View.PlayInteractAnimation;
+		}
 
-            var resource = resources.GetRandom();
+		protected virtual void OnDisable() {
+			// View
+			Model.OnInteract -= View.PlayInteractAnimation;
+		}
 
-            resourceBody.GetComponent<ResourcePickup>().SetGround(true);
-            resourceBody.GetComponent<ResourcePickup>().Setup(direction, resource, inventory);
-        }
-        #endregion
-    }
+		#endregion
+
+		#region Métodos públicos e privados da lógica da classe
+
+		public void InteractBlock() {
+			Model.Interact();
+		}
+
+		#endregion
+	}
 }

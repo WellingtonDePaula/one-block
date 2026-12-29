@@ -965,7 +965,7 @@ MonoBehaviour:
   mainCamera: {fileID: 519420031}
   highlightTransform: {fileID: 1394647687}
   enviromentTransform: {fileID: 597336661}
-  resourceBlockPrefab: {fileID: 7831678935525409639, guid: 5569ae1e50be9b94cb0246e02c2c4bba, type: 3}
+  blockDatabase: {fileID: 11400000, guid: cd13e3ec5b94ac24aad2573555f185f3, type: 2}
 --- !u!4 &1540578349
 Transform:
   m_ObjectHideFlags: 0

@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 namespace OneBlock.Features.Blocks {
-    public class BlockModel {
+    public abstract class BlockModel {
         // Campos estáticos e constantes
 
         // Campos privados para o estado interno da classe

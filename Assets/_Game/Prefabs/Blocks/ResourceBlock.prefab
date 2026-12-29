@@ -10,10 +10,10 @@ GameObject:
   m_Component:
   - component: {fileID: 8463256296569640564}
   - component: {fileID: 7030781225596571880}
-  - component: {fileID: 5514524813473055819}
-  - component: {fileID: 4003901156018556137}
   - component: {fileID: 4038873133796900641}
   - component: {fileID: 5926942127772975251}
+  - component: {fileID: 7414475875281676400}
+  - component: {fileID: 7287635601510189082}
   m_Layer: 0
   m_Name: ResourceBlock
   m_TagString: Block
@@ -95,41 +95,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &5514524813473055819
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7831678935525409639}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a9d14e9587ad1b4c8fc12e9ada77cc6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Block
-  resourcePrefab: {fileID: 1417870483606000150, guid: 35b4c4971330b374da85517e43d41839, type: 3}
-  force: 3
-  resources: {fileID: 11400000, guid: 7d60a6e238e154a448c94b7e73e94cc5, type: 2}
-  inventory: {fileID: 0}
---- !u!114 &4003901156018556137
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7831678935525409639}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8f0dd1d9993853c4894164c972bdbfae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OneBlock.Features.Blocks.BlockView
-  spriteRenderer: {fileID: 7030781225596571880}
-  duration: 0.25
-  positionStrength: {x: 0.09, y: 0, z: 0}
-  rotationStrength: 6
-  vibrato: 17
-  strechAmount: {x: 0.27, y: 0.27, z: 0}
-  squashAmount: {x: -0.3, y: -0.3, z: 0}
 --- !u!61 &4038873133796900641
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -198,3 +163,38 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &7414475875281676400
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7831678935525409639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: baf5ff8e21bb6be4bb8aeb731a8049b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OneBlock.Features.Blocks.ResourceBlock.ResourceBlockView
+  spriteRenderer: {fileID: 7030781225596571880}
+  duration: 0.25
+  positionStrength: {x: 0.15, y: 0.15, z: 0}
+  rotationStrength: 8
+  vibrato: 20
+  strechAmount: {x: -0.1, y: -0.1, z: 0}
+  squashAmount: {x: -0.1, y: -0.1, z: 0}
+--- !u!114 &7287635601510189082
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7831678935525409639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 563a99ffe066480fa22297dd9267f62c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OneBlock.Features.Blocks.ResourceBlock.ResourceBlockController
+  resourcePrefab: {fileID: 1417870483606000150, guid: 35b4c4971330b374da85517e43d41839, type: 3}
+  force: 3
+  resources: {fileID: 11400000, guid: 7d60a6e238e154a448c94b7e73e94cc5, type: 2}
+  inventory: {fileID: 0}
