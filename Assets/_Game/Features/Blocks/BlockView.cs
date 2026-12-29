@@ -54,7 +54,7 @@ namespace OneBlock.Features.Blocks {
             RaycastHit2D hit = Physics2D.GetRayIntersection(ray);
 
             // Bateu em algo
-            if (hit.collider != null) {
+            if (hit.collider is not null) {
                 if (hit.collider.gameObject.Equals(this.gameObject) != _isHovered) {
                     _isHovered = true;
                     OnHoverChanged?.Invoke(true);

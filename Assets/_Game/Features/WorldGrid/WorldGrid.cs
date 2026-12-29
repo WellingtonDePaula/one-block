@@ -1,10 +1,6 @@
 using OneBlock.Core.Game;
 using OneBlock.Core.Input;
 using OneBlock.Features.Blocks;
-using SoWell.Utils.Core;
-using System;
-using System.Collections.Generic;
-using UnityEditor.Rendering;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -64,14 +60,6 @@ namespace OneBlock.Features.World {
 			GridCell cell = new GridCell(null);
 
 			_world.TryAddCell(gridPosition, cell);
-		}
-
-		public void AddExistingBlock(Vector2 position, BlockController block) {
-			Vector2Int gridPosition = _world.GetGridPosition(position);
-
-			GridCell grid = new GridCell(block);
-
-			_world.TryAddCell(gridPosition, grid);
 		}
 
 		#endregion
