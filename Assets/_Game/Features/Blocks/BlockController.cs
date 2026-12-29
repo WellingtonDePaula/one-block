@@ -43,7 +43,6 @@ namespace OneBlock.Features.Blocks {
         #endregion
 
         #region Métodos públicos e privados da lógica da classe
-
         public void InteractBlock() {
             _model.Interact();
         }

@@ -18,6 +18,7 @@ namespace OneBlock.Features.World {
 		// Propriedades para acesso controlado externo
 
 		// Campos privados para o estado interno da classe
+		private GridCell _hoverCell;
 		private static PlayerControls InputActions => InputManager.Instance.InputActions;
 
 		// Grid de layers de gridCell
@@ -38,13 +39,20 @@ namespace OneBlock.Features.World {
 		}
 
 		private void Update() {
-			Vector2 screenPosition = InputActions.Gameplay.Position.ReadValue<Vector2>();
+			Vector2 s_mousePos = InputActions.Gameplay.Position.ReadValue<Vector2>(); // Screen point
 
-			Vector2 worldPosition = mainCamera.ScreenToWorldPoint(screenPosition);
+			Vector2 w_mousePos = mainCamera.ScreenToWorldPoint(s_mousePos); // World point
 
-			Vector2Int gridPosition = _world.GetGridPosition(worldPosition);
+			Vector2Int g_mousePos = _world.GetGridPosition(w_mousePos); // Grid point
 
-			highlightTransform.position = new Vector2(gridPosition.x + 0.5f, gridPosition.y + 0.5f);
+			if (_world.TryGetGridValue(g_mousePos, out GridCell g_cell)) {
+				_hoverCell = g_cell;
+			}
+			else {
+				_hoverCell = null;
+			}
+
+			highlightTransform.position = new Vector2(g_mousePos.x + 0.5f, g_mousePos.y + 0.5f);
 		}
 
 		#endregion
@@ -52,31 +60,27 @@ namespace OneBlock.Features.World {
 		#region Métodos públicos e privados da lógica da classe
 
 		private void HandleOnGameplayInteractPerformed(InputAction.CallbackContext context) {
-			Vector2 screenPosition = InputActions.Gameplay.Position.ReadValue<Vector2>();
+			if (_hoverCell is null) {
+				return;
+			}
 
-			Vector2 worldPosition = mainCamera.ScreenToWorldPoint(screenPosition);
-
-			Vector2Int gridPosition = _world.GetGridPosition(worldPosition);
-
-			Debug.Log("Interact performed at position: " + worldPosition + " -> Grid Position: " + gridPosition);
-
-			GridCell cell = new GridCell(null);
-
-			_world.TryAddCell(gridPosition, cell);
+			_hoverCell.InteractCell();
 		}
 
 		private void InitializeWorld() {
 			Dictionary<Vector2Int, GridCell> grid = new();
-			
+
 			// Instancia o bloco de recursos
-			BlockController resourceBlockController = Instantiate(resourceBlockPrefab, enviromentTransform).GetComponent<BlockController>();
+			BlockController resourceBlockController =
+				Instantiate(resourceBlockPrefab, enviromentTransform).GetComponent<BlockController>();
 			GridCell resourceCell = new GridCell(resourceBlockController);
-			
+
 			// Adiciona o resource block no world
 			grid.Add(Vector2Int.zero, resourceCell);
 
 			_world = new Grid<GridCell>(1, grid);
 		}
+
 		#endregion
 	}
 }

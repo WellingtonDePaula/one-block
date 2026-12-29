@@ -18,6 +18,10 @@ namespace OneBlock.Features.World {
 
 		#region Métodos públicos e privados da lógica da classe
 
+		public void InteractCell() {
+			_block.InteractBlock();
+		}
+		
 		#endregion
 	}
 }
