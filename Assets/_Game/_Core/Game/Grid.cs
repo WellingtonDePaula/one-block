@@ -18,6 +18,10 @@ namespace OneBlock.Core.Game {
             _grid = new Dictionary<Vector2Int, T>();
             _size = size;
         }
+        public Grid(float size, Dictionary<Vector2Int, T>  grid) {
+            _grid = grid;
+            _size = size;
+        }
 
         #region Métodos públicos e privados da lógica da classe
 

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using OneBlock.Core.Game;
 using OneBlock.Core.Input;
 using OneBlock.Features.Blocks;
@@ -11,6 +12,8 @@ namespace OneBlock.Features.World {
 		// Campos expostos no Inspector
 		[SerializeField] private Camera mainCamera;
 		[SerializeField] private Transform highlightTransform;
+		[SerializeField] private Transform enviromentTransform;
+		[SerializeField] private GameObject resourceBlockPrefab;
 
 		// Propriedades para acesso controlado externo
 
@@ -23,7 +26,7 @@ namespace OneBlock.Features.World {
 		#region Métodos do ciclo de vida da Unity (Awake, OnEnable, Start, OnDisable)
 
 		private void Awake() {
-			_world = new Grid<GridCell>(1);
+			InitializeWorld();
 		}
 
 		private void OnEnable() {
@@ -62,6 +65,18 @@ namespace OneBlock.Features.World {
 			_world.TryAddCell(gridPosition, cell);
 		}
 
+		private void InitializeWorld() {
+			Dictionary<Vector2Int, GridCell> grid = new();
+			
+			// Instancia o bloco de recursos
+			BlockController resourceBlockController = Instantiate(resourceBlockPrefab, enviromentTransform).GetComponent<BlockController>();
+			GridCell resourceCell = new GridCell(resourceBlockController);
+			
+			// Adiciona o resource block no world
+			grid.Add(Vector2Int.zero, resourceCell);
+
+			_world = new Grid<GridCell>(1, grid);
+		}
 		#endregion
 	}
 }

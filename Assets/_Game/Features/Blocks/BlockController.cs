@@ -10,6 +10,9 @@ namespace OneBlock.Features.Blocks {
         [SerializeField] private Rigidbody2D resourcePrefab;
         [SerializeField] private float force;
         [SerializeField] private ResourceDatabase resources;
+        
+        // Problemas futuros no inventário por campo serialize em relação ao instanciamento via loading inicial do WorldGrid
+        // Bolar outro modo de comunicação dos blocos com os sistemas core do jogo
         [SerializeField] private InventoryController inventory;
 
         // Propriedades para acesso controlado externo
