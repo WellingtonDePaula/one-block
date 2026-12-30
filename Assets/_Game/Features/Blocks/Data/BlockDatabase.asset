@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OneBlock.Features.Blocks.Data.BlockDatabase
   Blocks:
   - {fileID: 7831678935525409639, guid: 5569ae1e50be9b94cb0246e02c2c4bba, type: 3}
+  - {fileID: 7749780839423026666, guid: da598ac92eb82f6468fce94d47b379c5, type: 3}

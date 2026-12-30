@@ -69,15 +69,28 @@ namespace OneBlock.Features.World {
 
 			
 			// Instancia o bloco de recursos
-			BlockController resourceBlockController =
-				Instantiate(blockDatabase.GetBlock(0), enviromentTransform).GetComponent<BlockController>();
-			GridCell resourceCell = new GridCell(resourceBlockController);
-
+			var f_block =
+				Instantiate(blockDatabase.GetBlock(1), enviromentTransform).GetComponent<FloorBlock>();
+			var r_block =
+				Instantiate(blockDatabase.GetBlock(0), enviromentTransform).GetComponent<StructureBlock>();
+			
+			GridCell r_cell = new GridCell();
+			
+			var r_floor = r_cell.TryPlace(f_block);
+			var r_resource = r_cell.TryPlace(r_block);
+			
+			Debug.Log(r_floor);
+			Debug.Log(r_resource);
+			
 			// Adiciona o resource block no world
-			grid.Add(Vector2Int.zero, resourceCell);
+			grid.Add(Vector2Int.zero, r_cell);
 
 			_world = new Grid<GridCell>(1, grid);
 		}
+		
+		// Adicionar método que faz o intermédio de TryPlace na celula, que cuida
+		// das regras de negócio referente a exclusão do bloco se não der de add etc,
+		// ou a não criação do bloco, ser feita verificação prévia etc
 
 		#endregion
 	}
