@@ -1,8 +1,8 @@
 ﻿using OneBlock.Features.Blocks;
 using UnityEngine;
 
-namespace Features.Blocks.BaseBlock {
-	public class BaseBlockController : BlockController {
+namespace OneBlock.Features.Blocks.BaseBlock {
+	public class BaseBlock : FloorBlock {
 		// Campos estáticos e constantes
 
 		// Campos expostos no Inspector

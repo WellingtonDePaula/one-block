@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace OneBlock.Features.Blocks {
 	[RequireComponent(typeof(Collider2D), typeof(BlockView))]
-	public abstract class BlockController : MonoBehaviour {
+	public abstract class Block : MonoBehaviour {
 		// Campos expostos no Inspector
 
 		// Propriedades para acesso controlado externo
@@ -15,6 +15,7 @@ namespace OneBlock.Features.Blocks {
 		#region Métodos do ciclo de vida da Unity
 
 		protected virtual void Awake() {
+			Model = new BlockModel();
 			View = GetComponent<BlockView>();
 		}
 

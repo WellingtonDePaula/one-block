@@ -1,7 +1,7 @@
 ﻿using OneBlock.Features.Blocks;
 using UnityEngine;
 
-namespace Features.Blocks.BaseBlock {
+namespace OneBlock.Features.Blocks.BaseBlock {
 	public class BaseBlockView : BlockView {
 		// Campos estáticos e constantes
 

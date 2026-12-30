@@ -5,7 +5,7 @@ using UnityEngine;
 using Random = UnityEngine.Random;
 
 namespace OneBlock.Features.Blocks.ResourceBlock {
-	public class ResourceBlockController : BlockController {
+	public class ResourceBlock : StructureBlock {
 		// Campos estáticos e constantes
 
 		// Campos expostos no Inspector
@@ -22,11 +22,6 @@ namespace OneBlock.Features.Blocks.ResourceBlock {
 		// Campos privados para o estado interno da classe
 
 		#region Métodos do ciclo de vida da Unity (Awake, OnEnable, Start, OnDisable)
-
-		protected override void Awake() {
-			Model = new ResourceBlockModel();
-			View = GetComponent<ResourceBlockView>();
-		}
 
 		protected override void OnEnable() {
 			base.OnEnable();
