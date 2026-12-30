@@ -24,7 +24,7 @@ namespace OneBlock.Features.Blocks.ResourceBlock {
 		#region Métodos do ciclo de vida da Unity (Awake, OnEnable, Start, OnDisable)
 
 		protected override void Awake() {
-			base.Awake();
+			Model = new ResourceBlockModel();
 			View = GetComponent<ResourceBlockView>();
 		}
 
