@@ -129,6 +129,15 @@ namespace OneBlock.Core.Input
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""ToolSelect"",
+                    ""type"": ""Button"",
+                    ""id"": ""0839133e-44bf-4ef7-804e-cf670c13268b"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -175,6 +184,28 @@ namespace OneBlock.Core.Input
                     ""action"": ""Position"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""e0c6a4fa-132b-466e-a337-20e63cd1a15b"",
+                    ""path"": ""<Keyboard>/1"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ToolSelect"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""4497ceba-9b29-4ba3-8937-2c47123ad03b"",
+                    ""path"": ""<Keyboard>/2"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ToolSelect"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -187,6 +218,7 @@ namespace OneBlock.Core.Input
             m_Gameplay_Navigate = m_Gameplay.FindAction("Navigate", throwIfNotFound: true);
             m_Gameplay_Zoom = m_Gameplay.FindAction("Zoom", throwIfNotFound: true);
             m_Gameplay_Position = m_Gameplay.FindAction("Position", throwIfNotFound: true);
+            m_Gameplay_ToolSelect = m_Gameplay.FindAction("ToolSelect", throwIfNotFound: true);
         }
 
         ~@PlayerControls()
@@ -271,6 +303,7 @@ namespace OneBlock.Core.Input
         private readonly InputAction m_Gameplay_Navigate;
         private readonly InputAction m_Gameplay_Zoom;
         private readonly InputAction m_Gameplay_Position;
+        private readonly InputAction m_Gameplay_ToolSelect;
         /// <summary>
         /// Provides access to input actions defined in input action map "Gameplay".
         /// </summary>
@@ -298,6 +331,10 @@ namespace OneBlock.Core.Input
             /// Provides access to the underlying input action "Gameplay/Position".
             /// </summary>
             public InputAction @Position => m_Wrapper.m_Gameplay_Position;
+            /// <summary>
+            /// Provides access to the underlying input action "Gameplay/ToolSelect".
+            /// </summary>
+            public InputAction @ToolSelect => m_Wrapper.m_Gameplay_ToolSelect;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
@@ -336,6 +373,9 @@ namespace OneBlock.Core.Input
                 @Position.started += instance.OnPosition;
                 @Position.performed += instance.OnPosition;
                 @Position.canceled += instance.OnPosition;
+                @ToolSelect.started += instance.OnToolSelect;
+                @ToolSelect.performed += instance.OnToolSelect;
+                @ToolSelect.canceled += instance.OnToolSelect;
             }
 
             /// <summary>
@@ -359,6 +399,9 @@ namespace OneBlock.Core.Input
                 @Position.started -= instance.OnPosition;
                 @Position.performed -= instance.OnPosition;
                 @Position.canceled -= instance.OnPosition;
+                @ToolSelect.started -= instance.OnToolSelect;
+                @ToolSelect.performed -= instance.OnToolSelect;
+                @ToolSelect.canceled -= instance.OnToolSelect;
             }
 
             /// <summary>
@@ -427,6 +470,13 @@ namespace OneBlock.Core.Input
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnPosition(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "ToolSelect" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnToolSelect(InputAction.CallbackContext context);
         }
     }
 }
