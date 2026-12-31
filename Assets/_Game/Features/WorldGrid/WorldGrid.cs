@@ -19,7 +19,7 @@ namespace OneBlock.Features.World {
 		// Propriedades para acesso controlado externo
 
 		// Campos privados para o estado interno da classe
-		private GridCell _hoverCell;
+		private Vector2Int _hoverPos;
 		private static PlayerControls InputActions => InputManager.Instance.InputActions;
 
 		// Grid de layers de gridCell
@@ -44,16 +44,9 @@ namespace OneBlock.Features.World {
 
 			Vector2 w_mousePos = mainCamera.ScreenToWorldPoint(s_mousePos); // World point
 
-			Vector2Int g_mousePos = _world.GetGridPosition(w_mousePos); // Grid point
+			_hoverPos = _world.GetGridPosition(w_mousePos); // Grid point
 
-			if (_world.TryGetGridValue(g_mousePos, out GridCell g_cell)) {
-				_hoverCell = g_cell;
-			}
-			else {
-				_hoverCell = null;
-			}
-
-			highlightTransform.position = new Vector2(g_mousePos.x + 0.5f, g_mousePos.y + 0.5f);
+			highlightTransform.position = new Vector2(_hoverPos.x + 0.5f, _hoverPos.y + 0.5f);
 		}
 
 		#endregion
@@ -61,37 +54,58 @@ namespace OneBlock.Features.World {
 		#region Métodos públicos e privados da lógica da classe
 
 		private void HandleOnGameplayInteractPerformed(InputAction.CallbackContext context) {
-			_hoverCell?.InteractCell();
+			if (_world.TryGetGridValue(_hoverPos, out GridCell cell)) {
+				cell.InteractCell();
+				return;
+			}
+
+			TryPlaceBlock(1, _hoverPos);
+		}
+
+		public bool TryPlaceBlock(int blockId, Vector2Int pos) {
+			Block prefab = blockDatabase.GetBlock(blockId).GetComponent<Block>();
+			_world.TryGetGridValue(pos, out GridCell cell);
+
+			if (!CanPlace(prefab, cell)) return false;
+
+			Vector2 worldPos = (Vector2)pos * _world.Size;
+			Block block = Instantiate(prefab, worldPos, Quaternion.identity, enviromentTransform);
+
+			if (cell == null) {
+				cell = new GridCell();
+				_world.TryAddCell(pos, cell);
+			}
+
+			if (block is FloorBlock floor) cell.TryPlace(floor);
+			else cell.TryPlace((StructureBlock)block);
+
+			return true;
+		}
+
+		public bool TryRemoveTop(Vector2Int pos) {
+			if (!_world.TryGetGridValue(pos, out GridCell cell)) return false;
+
+			Block top = cell.Top;
+			cell.RemoveTop();
+			Destroy(top.gameObject);
+
+			if (cell.IsEmpty) _world.RemoveCellAt(pos);
+			return true;
+		}
+
+		private static bool CanPlace(Block block, GridCell cell) {
+			if (block is FloorBlock) return cell == null;
+			if (block is StructureBlock) return cell?.Floor != null && cell.Structure == null;
+			return false;
 		}
 
 		private void InitializeWorld() {
-			Dictionary<Vector2Int, GridCell> grid = new();
+			_world = new Grid<GridCell>(1);
 
-			
-			// Instancia o bloco de recursos
-			var f_block =
-				Instantiate(blockDatabase.GetBlock(1), enviromentTransform).GetComponent<FloorBlock>();
-			var r_block =
-				Instantiate(blockDatabase.GetBlock(0), enviromentTransform).GetComponent<StructureBlock>();
-			
-			GridCell r_cell = new GridCell();
-			
-			var r_floor = r_cell.TryPlace(f_block);
-			var r_resource = r_cell.TryPlace(r_block);
-			
-			Debug.Log(r_floor);
-			Debug.Log(r_resource);
-			
-			// Adiciona o resource block no world
-			grid.Add(Vector2Int.zero, r_cell);
-
-			_world = new Grid<GridCell>(1, grid);
+			TryPlaceBlock(1, Vector2Int.zero);
+			TryPlaceBlock(0, Vector2Int.zero);
+			TryPlaceBlock(1, new Vector2Int(1, 0));
 		}
-		
-		// Adicionar método que faz o intermédio de TryPlace na celula, que cuida
-		// das regras de negócio referente a exclusão do bloco se não der de add etc,
-		// ou a não criação do bloco, ser feita verificação prévia etc
-
 		#endregion
 	}
 }

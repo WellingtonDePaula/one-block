@@ -33,6 +33,9 @@ namespace OneBlock.Core.Game {
 		}
 
 
+		public void RemoveCellAt(Vector2Int position) {
+			_grid.Remove(position);
+		}
 		public T GetGridValue(Vector2Int position) {
 			return _grid.GetValueOrDefault(position);
 		}

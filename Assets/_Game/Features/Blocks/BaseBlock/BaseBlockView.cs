@@ -1,4 +1,5 @@
-﻿using OneBlock.Features.Blocks;
+﻿using DG.Tweening;
+using OneBlock.Features.Blocks;
 using UnityEngine;
 
 namespace OneBlock.Features.Blocks.BaseBlock {
@@ -16,7 +17,7 @@ namespace OneBlock.Features.Blocks.BaseBlock {
 
 		#region Métodos públicos e privados da lógica da classe
 		public override void PlayInteractAnimation() {
-			throw new System.NotImplementedException();
+			transform.DOShakeScale(0.3f, 0.3f, 5);
 		}
 		#endregion
 	}
