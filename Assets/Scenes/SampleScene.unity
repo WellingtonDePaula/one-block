@@ -554,6 +554,53 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &792179734
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 792179736}
+  - component: {fileID: 792179735}
+  m_Layer: 0
+  m_Name: ToolManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &792179735
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 792179734}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab835d81cd9e47c2840fbc5392c896b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OneBlock.Features.Tools.ToolManager
+  worldGrid: {fileID: 1540578348}
+  mainCamera: {fileID: 519420031}
+  highlightTransform: {fileID: 1394647687}
+--- !u!4 &792179736
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 792179734}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &817223967
 GameObject:
   m_ObjectHideFlags: 0
@@ -565,7 +612,7 @@ GameObject:
   - component: {fileID: 817223969}
   - component: {fileID: 817223968}
   m_Layer: 0
-  m_Name: InventoryController
+  m_Name: Inventory
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -592,7 +639,7 @@ Transform:
   m_GameObject: {fileID: 817223967}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.57504, y: 1.99414, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -625,7 +672,7 @@ Transform:
   m_GameObject: {fileID: 982206626}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.10172, y: 7.13973, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -793,7 +840,7 @@ Transform:
   m_GameObject: {fileID: 1086015437}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.61184, y: -0.8586, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -962,10 +1009,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afcbbd4b84e053a498da1d6d9c120615, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OneBlock.Features.WorldGrid.WorldGrid
-  mainCamera: {fileID: 519420031}
-  highlightTransform: {fileID: 1394647687}
   enviromentTransform: {fileID: 597336661}
   blockDatabase: {fileID: 11400000, guid: cd13e3ec5b94ac24aad2573555f185f3, type: 2}
+  toolManager: {fileID: 792179735}
 --- !u!4 &1540578349
 Transform:
   m_ObjectHideFlags: 0
@@ -1072,6 +1118,7 @@ SceneRoots:
   - {fileID: 241128125}
   - {fileID: 1086015438}
   - {fileID: 982206627}
+  - {fileID: 792179736}
   - {fileID: 817223969}
   - {fileID: 676529626}
   - {fileID: 1540578349}
