@@ -135,7 +135,7 @@ namespace OneBlock.Core.Input
                 {
                     ""name"": """",
                     ""id"": ""3de6fbf4-16c8-4098-b197-7ca33c997039"",
-                    ""path"": ""<Mouse>/middleButton"",
+                    ""path"": ""<Mouse>/rightButton"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
