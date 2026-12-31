@@ -68,7 +68,7 @@ namespace OneBlock.Features.World {
 
 			if (!CanPlace(prefab, cell)) return false;
 
-			Vector2 worldPos = (Vector2)pos * _world.Size;
+			Vector2 worldPos = (Vector2) pos * _world.Size;
 			Block block = Instantiate(prefab, worldPos, Quaternion.identity, enviromentTransform);
 
 			if (cell == null) {
@@ -77,7 +77,7 @@ namespace OneBlock.Features.World {
 			}
 
 			if (block is FloorBlock floor) cell.TryPlace(floor);
-			else cell.TryPlace((StructureBlock)block);
+			else cell.TryPlace((StructureBlock) block);
 
 			return true;
 		}

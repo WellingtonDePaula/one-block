@@ -15,7 +15,7 @@ namespace OneBlock.Features.Blocks.ResourceBlock {
 		
 		// Problemas futuros no inventário por campo serialize em relação ao instanciamento via loading inicial do WorldGrid
 		// Bolar outro modo de comunicação dos blocos com os sistemas core do jogo
-		[SerializeField] private InventoryController inventory;
+		[SerializeField] private Inventory.Inventory inventory;
 		
 		// Propriedades para acesso controlado externo
 

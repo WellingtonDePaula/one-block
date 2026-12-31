@@ -2,7 +2,7 @@ using OneBlock.Features.Resources;
 using UnityEngine;
 
 namespace OneBlock.Features.Inventory {
-    public class InventoryController : MonoBehaviour {
+    public class Inventory : MonoBehaviour {
         // Campos estáticos e constantes
 
         // Campos expostos no Inspector

@@ -25,7 +25,7 @@ namespace OneBlock.Features.Resources {
         private Rigidbody2D _body;
         private ResourceData _resource;
         private SpriteRenderer _renderer;
-        private InventoryController _inventory;
+        private Inventory.Inventory _inventory;
 
         private void Awake() {
             _body = GetComponent<Rigidbody2D>();
@@ -87,7 +87,7 @@ namespace OneBlock.Features.Resources {
             }
         }
 
-        public void Setup(Vector2 originalDirection, ResourceData resource, InventoryController inventory) {
+        public void Setup(Vector2 originalDirection, ResourceData resource, Inventory.Inventory inventory) {
             _resource = resource;
             _originalDirection = originalDirection;
             _riseTime = 0f;
