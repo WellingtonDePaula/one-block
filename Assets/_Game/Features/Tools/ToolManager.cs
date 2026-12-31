@@ -34,18 +34,18 @@ namespace OneBlock.Features.Tools {
 			Vector2 screenPos = InputActions.Gameplay.Position.ReadValue<Vector2>();
 			Vector2 worldPoint = mainCamera.ScreenToWorldPoint(screenPos); // World point
 			_hoverPos = worldGrid.WorldToGrid(worldPoint);
-			
+
 			highlightTransform.position = new Vector2(_hoverPos.x + 0.5f, _hoverPos.y + 0.5f);
-			
-			Debug.Log($"Screen: {screenPos}, World: {worldPoint},  Position: {_hoverPos}");
 		}
 
 		private void OnEnable() {
 			InputActions.Gameplay.Interact.performed += HandleOnGameplayInteractPerformed;
+			InputActions.Gameplay.ToolSelect.performed += HandleOnGameplayToolSelectPerformed;
 		}
 
 		private void OnDisable() {
 			InputActions.Gameplay.Interact.performed -= HandleOnGameplayInteractPerformed;
+			InputActions.Gameplay.ToolSelect.performed += HandleOnGameplayToolSelectPerformed;
 		}
 
 		#endregion
@@ -54,6 +54,18 @@ namespace OneBlock.Features.Tools {
 
 		private void HandleOnGameplayInteractPerformed(InputAction.CallbackContext context) {
 			_currentTool.Use(_hoverPos);
+		}
+
+		private void HandleOnGameplayToolSelectPerformed(InputAction.CallbackContext context) {
+			int value = Mathf.RoundToInt(context.ReadValue<float>());
+			Debug.Log($"Value: {value}");
+			if (value == 1) {
+				_currentTool = _handTool;
+			}
+
+			if (value == 2) {
+				_currentTool = _buildTool;
+			}
 		}
 
 		#endregion
