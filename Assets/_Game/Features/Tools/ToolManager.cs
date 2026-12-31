@@ -18,13 +18,16 @@ namespace OneBlock.Features.Tools {
 		private static PlayerControls InputActions => InputManager.Instance.InputActions;
 
 		// Campos privados para o estado interno da classe
-		private ITool _currentTool;
+		private ITool _currentTool, _handTool, _buildTool;
 		private Vector2Int _hoverPos;
 
 		#region Métodos do ciclo de vida da Unity (Awake, OnEnable, Start, OnDisable)
 
 		private void Awake() {
-			_currentTool = new HandTool(worldGrid);
+			_handTool = new HandTool(worldGrid);
+			_buildTool = new BuildTool(worldGrid);
+
+			_currentTool = _handTool;
 		}
 
 		private void Update() {

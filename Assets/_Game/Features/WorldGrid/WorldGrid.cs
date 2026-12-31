@@ -2,9 +2,7 @@ using OneBlock.Core.Game;
 using OneBlock.Core.Input;
 using OneBlock.Features.Blocks;
 using OneBlock.Features.Blocks.Data;
-using OneBlock.Features.Tools;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace OneBlock.Features.World {
 	public class WorldGrid : MonoBehaviour {

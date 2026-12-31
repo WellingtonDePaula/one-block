@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace OneBlock.Features.Tools {
 	public class HandTool : ITool {
-		private WorldGrid _world;
+		private readonly WorldGrid _world;
 		
 		public HandTool(WorldGrid world) {
 			_world = world;
